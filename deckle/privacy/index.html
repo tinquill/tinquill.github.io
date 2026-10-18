@@ -42,12 +42,14 @@
 
   <a class="back" href="/">&larr; Tinquill</a>
   <h1>Deckle — Privacy Policy</h1>
-  <p class="date">Last updated: 28 September 2026</p>
+  <p class="date">Last updated: 18 October 2026</p>
 
   <div class="note">
     <p><strong>The short version.</strong> Deckle has no servers and no accounts. Your scanned
-    documents are encrypted and stay on your phone — we never receive them, and we could not
-    read them if we wanted to. Deckle includes no analytics or crash-reporting SDK of its own.
+    pages are encrypted and stay on your phone — we never receive them, and we could not
+    read them if we wanted to. Deckle includes no analytics SDK. It includes crash reporting,
+    which is <strong>switched off unless you turn it on</strong> in Settings, and never contains
+    your documents.
     The only data that leaves your device is what two Google components send to Google: the
     advertising SDK, to show ads, and ML Kit, as technical diagnostics. Neither ever includes your
     documents or their text. Both are described below.</p>
@@ -64,7 +66,9 @@
         (AES-256-GCM). The key is generated on your device and cannot be exported from it.</li>
     <li>Text recognition (OCR) runs <strong>entirely on your phone</strong> using on-device
         machine learning (Google ML Kit, bundled with the app — no page is ever uploaded for
-        processing). Extracted text stays in the same on-device, encrypted store as the images.</li>
+        processing). The text it extracts is stored in Deckle's app-private storage, which other
+        apps on your device cannot read, and is never uploaded. Unlike the page images, that text
+        is not separately encrypted today; encrypting it is planned.</li>
     <li>Document titles, extracted text, and folder names never leave your device.</li>
     <li>Files are stored in app-private storage, which other apps cannot read, and are excluded
         from Android's automatic cloud backup.</li>
@@ -102,9 +106,25 @@
   Tinquill — Android itself handles the match and only tells Deckle whether it succeeded.</p>
 
   <h2>What we collect</h2>
-  <p><strong>Nothing.</strong> Tinquill operates no servers for Deckle, has no accounts, and Deckle
-  contains no analytics or crash-reporting software of its own — we receive no data about you, your
-  documents, or your use of the app.</p>
+  <p><strong>Nothing, unless you opt in to crash reports.</strong> Tinquill operates no servers for
+  Deckle, has no accounts, and Deckle contains no analytics software — we receive no data about you,
+  your documents, or how you use the app.</p>
+
+  <h2>Crash reporting — off unless you turn it on</h2>
+  <p>Deckle includes Firebase Crashlytics so that a crash can be diagnosed and fixed. It is
+  <strong>disabled by default</strong>. Nothing is collected until you switch on
+  <em>Settings &rarr; Send anonymous crash reports</em>, and you can switch it back off at any
+  time.</p>
+  <p>When it is on, a crash sends Google:</p>
+  <ul>
+    <li>The crash itself — where in Deckle's code it happened</li>
+    <li>Device information (model, Android version) and the app version</li>
+    <li>The <strong>names of the screens</strong> you visited beforehand, such as "Library" or
+        "Export"</li>
+  </ul>
+  <p>It never sends a document, a page image, a filename, a document title, or any text recognised
+  from your scans. The screen names are a fixed list written into the app; there is no mechanism by
+  which your content could reach a crash report. Debug builds never report at all.</p>
 
   <h2>What Google ML Kit sends for diagnostics</h2>
   <p>Deckle's scanning, text recognition and barcode features use Google ML Kit. Even when the

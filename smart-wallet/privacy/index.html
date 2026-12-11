@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Wallet — Privacy Policy</title>
+<meta name="description" content="Privacy policy for Smart Wallet, the loyalty card wallet by Tinquill.">
+<style>
+  :root{ --bg:#FBF7F2; --surface:#ffffff; --ink:#1b1a17; --muted:#6b675f;
+         --line:#e6e2da; --accent:#0B5D54; --note:#E3F0EC; }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#0E0D14; --surface:#1c1b18; --ink:#efece6; --muted:#a39e94;
+           --line:#2c2a26; --accent:#5FA79C; --note:#13211E; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:680px;margin:0 auto;padding:56px 24px 96px}
+  .back{font-size:14px;text-decoration:none;color:var(--muted)}
+  h1{font-size:30px;font-weight:600;letter-spacing:-.02em;margin:32px 0 8px}
+  .date{color:var(--muted);font-size:14px;margin:0 0 36px}
+  h2{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:44px 0 12px;
+     padding-top:20px;border-top:1px solid var(--line)}
+  h3{font-size:16px;font-weight:600;margin:26px 0 8px}
+  p,li{color:var(--muted)}
+  li{margin-bottom:7px}
+  strong{color:var(--ink);font-weight:600}
+  .note{background:var(--note);border-radius:10px;padding:20px 24px;margin:28px 0}
+  .note p{margin:0;color:var(--ink)}
+  table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px;display:block;overflow-x:auto}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+  td{color:var(--muted)}
+  a{color:var(--accent)}
+  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="/">&larr; Tinquill</a>
+  <h1>Smart Wallet — Privacy Policy</h1>
+  <p class="date">Last updated: 11 December 2026</p>
+
+  <div class="note">
+    <p><strong>The short version.</strong> Smart Wallet keeps your loyalty cards on your phone.
+    Your location is used <strong>only on your phone</strong>, to remind you when you're at a store
+    you have a card for, and is never sent to us or anyone else. If you sign in with Google, your
+    cards are backed up to your own private space in our cloud database so you can get them back on
+    a new phone. If you use the app without an account, your cards never leave your phone. There
+    are no ads and no analytics.</p>
+  </div>
+
+  <h2>Who we are</h2>
+  <p>Smart Wallet is an Android app published by <strong>Tinquill</strong>. You can reach us at
+  <a href="mailto:inscorp.dev@gmail.com">inscorp.dev@gmail.com</a>.</p>
+
+  <h2>Your loyalty cards</h2>
+  <ul>
+    <li>For each card you add we store its store (brand), name, card number and barcode type,
+        optional notes, whether it's a favourite, and when it was added or changed.</li>
+    <li><strong>Without an account</strong> (guest), cards are stored only in Smart Wallet's private
+        storage on your phone. They are excluded from Android's cloud backup and device transfer.</li>
+    <li><strong>With Google sign-in</strong>, the same card details are also saved to Google Cloud
+        Firestore (operated by Google for us), under your account only. Security rules let only
+        your signed-in account read or change them. They are used only to restore and sync your
+        cards. We never sell them or use them for anything else.</li>
+    <li>Scanning a card with the camera, or picking a photo of one, is decoded on your phone by
+        Google's barcode scanner. Images are never saved or uploaded. Picking a photo uses Android's
+        photo picker and needs no storage permission. Smart Wallet does not ask for camera
+        permission: the scanner runs inside Google Play services.</li>
+  </ul>
+
+  <h2>Your location</h2>
+  <ul>
+    <li>If you turn on reminders, Smart Wallet uses your location, including <strong>in the
+        background when the app is closed</strong>, to notice when you walk into a store you have a
+        card for and show a reminder.</li>
+    <li>This check happens entirely on your phone, using Android's geofencing. Your location is
+        <strong>never sent</strong> to Tinquill, never stored with your cards, and never shared.</li>
+    <li>To know where stores are, the app downloads a public list of store locations for your
+        country. Downloading it does not send your location.</li>
+    <li>Reminders are limited to one per store every two hours. You can turn them off any time in
+        <em>Settings &rarr; Nearby store alerts</em>, or remove location access in Android
+        Settings.</li>
+  </ul>
+
+  <h2>Your account</h2>
+  <ul>
+    <li>Sign-in uses Firebase Authentication (by Google). If you sign in with Google we receive
+        your name, email address and a Google account identifier, used only to keep your cards
+        tied to you and to greet you by first name.</li>
+    <li>If you use the app without an account, Firebase creates an anonymous identifier for this
+        install. It isn't linked to your name or email.</li>
+  </ul>
+
+  <h2>What we don't do</h2>
+  <ul>
+    <li>No advertising, no advertising ID, no analytics or tracking SDKs.</li>
+    <li>We don't sell or share your data with third parties.</li>
+  </ul>
+
+  <h2>Services we use</h2>
+  <table>
+    <tr><th>Service</th><th>What it handles</th></tr>
+    <tr><td>Firebase Authentication (Google)</td><td>Sign-in: name, email, account identifier</td></tr>
+    <tr><td>Cloud Firestore (Google)</td><td>Backed-up cards for signed-in users; the public store list</td></tr>
+    <tr><td>Google Play services</td><td>Barcode scanning, location and geofencing on your phone</td></tr>
+  </table>
+  <p>These are governed by <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>
+  and <a href="https://firebase.google.com/support/privacy">Firebase's privacy and security</a> terms.
+  Data in transit is encrypted (HTTPS/TLS).</p>
+
+  <h2>Deleting your data</h2>
+  <ul>
+    <li>In the app: <em>Settings &rarr; Delete account</em> deletes your backed-up cards and your
+        account straight away, then clears the app's data on your phone.</li>
+    <li>Uninstalling the app removes everything stored on your phone.</li>
+    <li>You can also ask us by email; see <a href="../delete-account/">how to delete your account</a>.</li>
+  </ul>
+
+  <h2>Permissions Smart Wallet uses</h2>
+  <table>
+    <tr><th>Permission</th><th>Why</th></tr>
+    <tr><td>Location (precise and approximate)</td><td>Notice when you're at one of your stores. Requested after an explanation screen.</td></tr>
+    <tr><td>Background location</td><td>Reminders while the app is closed. Optional; reminders work only with the app open without it.</td></tr>
+    <tr><td>Notifications</td><td>Show the store reminder.</td></tr>
+    <tr><td>Start at boot</td><td>Restore store reminders after your phone restarts.</td></tr>
+    <tr><td>Internet, network state</td><td>Sign-in, card backup and downloading the store list.</td></tr>
+  </table>
+
+  <h2>Children</h2>
+  <p>Smart Wallet is not directed to children under 13 and we do not knowingly collect data from them.</p>
+
+  <h2>Your rights</h2>
+  <p>Under GDPR, UK GDPR, the Australian Privacy Act, CCPA and similar laws you can ask to access,
+  correct or delete your personal data. Email us and we'll respond within 30 days.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy changes we will update this page and revise the date at the top. Material
+  changes will also be noted in the app's release notes.</p>
+
+  <footer>Tinquill — <a href="mailto:inscorp.dev@gmail.com">inscorp.dev@gmail.com</a><br>&copy; 2026 Tinquill</footer>
+</div>
+</body>
+</html>
